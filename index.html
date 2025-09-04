@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I’m Soo Sorry ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff0f4 0%, #fff7fb 50%, #f8fbff 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+    }
+    .content {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 48px;
+      color: #ff6b8a;
+      margin: 0 0 10px;
+    }
+    h2 {
+      margin: 0 0 20px;
+      font-weight: 600;
+    }
+    #typed {
+      font-size: 18px;
+      line-height: 1.5;
+      min-height: 100px;
+    }
+
+    /* Blink merah huruf semasa */
+    .typing-char {
+      color: #ff4d6d;
+      animation: blink-red 0.6s step-start infinite;
+    }
+    @keyframes blink-red {
+      50% { opacity: 0.3; }
+    }
+
+    /* Polaroid style */
+    .polaroid {
+      background: #fff;
+      padding: 8px 8px 20px;
+      border-radius: 6px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 120px;
+      text-align: center;
+      transform: rotate(-5deg);
+      z-index: 2;
+    }
+    .polaroid.right { transform: rotate(5deg); }
+    .polaroid img {
+      width: 100%;
+      border-radius: 4px;
+      display: block;
+    }
+    .polaroid span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    /* Hearts */
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      transform: rotate(45deg);
+    }
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #ff6b8a;
+      border-radius: 50%;
+    }
+    .heart::before { top: -9px; left: 0; }
+    .heart::after { left: 9px; top: 0; }
+
+    audio { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Left polaroid -->
+    <div class="polaroid left">
+      <img src="left.jpg" alt="Memory left">
+      <span>Us ❤️</span>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+      <h1>I’m Soo Sorry</h1>
+      <h2>Dear <span id="hername">[Her Name]</span>,</h2>
+      <div id="typed"></div>
+      <footer style="margin-top:15px;">Your Love, <span id="yours">[Your Name]</span></footer>
+      <div class="hearts" id="hearts"></div>
+    </div>
+
+    <!-- Right polaroid -->
+    <div class="polaroid right">
+      <img src="right.jpg" alt="Memory right">
+      <span>Forever 💕</span>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgmusic" autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
